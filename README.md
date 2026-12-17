@@ -7,9 +7,9 @@ Aplikasi Flutter Android untuk **Proyek Akhir Pemrograman Mobile (Bab XIV — So
 
 | No | Nama | NIM | Pembagian Tugas |
 |---|---|---|---|
-| 1 | *(Isi Nama Anggota 1)* | *(NIM)* | UI/Navigasi, State Provider, Integrasi REST API |
-| 2 | *(Isi Nama Anggota 2)* | *(NIM)* | SQLite Offline-First, Firebase (Auth, Firestore, Rules, FCM) |
-| 3 | *(Isi Nama Anggota 3)* | *(NIM)* | Unit/Widget/Integration Test, DevTools, Build Release & Laporan |
+| 1 | *Putri Aulia* | *241011056* | UI/Navigasi, State Provider, Integrasi REST API |
+| 2 | *Elisa Steven Tandilo* | *241011078* | SQLite Offline-First, Firebase (Auth, Firestore, Rules, FCM) |
+| 3 | *Indrianti* | *241011112* | Unit/Widget/Integration Test, DevTools, Build Release & Laporan |
 
 ## Fitur Utama
 - **Autentikasi & AuthGate**: Login dan registrasi email/kata sandi via Firebase Auth (dilengkapi *Mode Demo Lokal* otomatis bila `flutterfire configure` belum dijalankan).
