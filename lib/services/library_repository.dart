@@ -82,7 +82,9 @@ class LibraryRepository {
 
     if (uid != null && cloudService.isAvailable) {
       try {
-        await cloudService.upsertReadingItem(uid, localItem);
+        await cloudService
+            .upsertReadingItem(uid, localItem)
+            .timeout(const Duration(seconds: 3));
         await localStorage.markReadingItemSynced(localItem.bookKey);
         return localItem.copyWith(isSynced: true);
       } catch (_) {
@@ -96,7 +98,9 @@ class LibraryRepository {
     await localStorage.deleteReadingItem(item.bookKey);
     if (uid != null && cloudService.isAvailable) {
       try {
-        await cloudService.deleteReadingItem(uid, item.docId);
+        await cloudService
+            .deleteReadingItem(uid, item.docId)
+            .timeout(const Duration(seconds: 3));
       } catch (_) {}
     }
   }
@@ -114,7 +118,9 @@ class LibraryRepository {
 
     if (uid != null && cloudService.isAvailable) {
       try {
-        await cloudService.upsertReview(uid, localReview);
+        await cloudService
+            .upsertReview(uid, localReview)
+            .timeout(const Duration(seconds: 3));
         await localStorage.markReviewSynced(localReview.id);
         return localReview.copyWith(isSynced: true);
       } catch (_) {}
@@ -126,7 +132,9 @@ class LibraryRepository {
     await localStorage.deleteReview(reviewId);
     if (uid != null && cloudService.isAvailable) {
       try {
-        await cloudService.deleteReview(uid, reviewId);
+        await cloudService
+            .deleteReview(uid, reviewId)
+            .timeout(const Duration(seconds: 3));
       } catch (_) {}
     }
   }
@@ -142,14 +150,18 @@ class LibraryRepository {
 
     final pendingReading = await localStorage.getUnsyncedReadingItems();
     for (final item in pendingReading) {
-      await cloudService.upsertReadingItem(uid, item);
+      await cloudService
+          .upsertReadingItem(uid, item)
+          .timeout(const Duration(seconds: 3));
       await localStorage.markReadingItemSynced(item.bookKey);
       syncedReading++;
     }
 
     final pendingReviews = await localStorage.getUnsyncedReviews();
     for (final review in pendingReviews) {
-      await cloudService.upsertReview(uid, review);
+      await cloudService
+          .upsertReview(uid, review)
+          .timeout(const Duration(seconds: 3));
       await localStorage.markReviewSynced(review.id);
       syncedReviews++;
     }
