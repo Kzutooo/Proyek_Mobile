@@ -19,18 +19,16 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   bool firebaseReady = false;
-  if (DefaultFirebaseOptions.isConfigured) {
-    try {
-      await Firebase.initializeApp(
-        options: DefaultFirebaseOptions.currentPlatform,
-      );
-      FirebaseMessaging.onBackgroundMessage(
-        firebaseMessagingBackgroundHandler,
-      );
-      firebaseReady = true;
-    } catch (e) {
-      debugPrint('Firebase gagal diinisialisasi, beralih ke mode lokal: $e');
-    }
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+    FirebaseMessaging.onBackgroundMessage(
+      firebaseMessagingBackgroundHandler,
+    );
+    firebaseReady = true;
+  } catch (e) {
+    debugPrint('Firebase gagal diinisialisasi, beralih ke mode lokal: $e');
   }
 
   final preferencesStorage = SharedPreferencesStorage();

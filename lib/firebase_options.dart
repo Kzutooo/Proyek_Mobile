@@ -26,10 +26,10 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'PLACEHOLDER_ANDROID_API_KEY',
-    appId: '1:000000000000:android:0000000000000000000000',
-    messagingSenderId: '000000000000',
-    projectId: 'bukukampus-demo',
-    storageBucket: 'bukukampus-demo.firebasestorage.app',
+    apiKey: 'AIzaSyBuSuy2eFbv4r82G1poAilCZT-wIQxDQoQ',
+    appId: '1:507267477876:android:0a4c0257bcbaceeec6fc21',
+    messagingSenderId: '507267477876',
+    projectId: 'mobill-c3804',
+    storageBucket: 'mobill-c3804.firebasestorage.app',
   );
 }

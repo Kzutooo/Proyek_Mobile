@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "507267477876",
+    "project_id": "mobill-c3804",
+    "storage_bucket": "mobill-c3804.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:507267477876:android:0a4c0257bcbaceeec6fc21",
+        "android_client_info": {
+          "package_name": "com.bukukampus.buku_kampus"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBuSuy2eFbv4r82G1poAilCZT-wIQxDQoQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
