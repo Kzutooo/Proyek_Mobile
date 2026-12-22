@@ -7,6 +7,7 @@ import '../models/book_recommendation.dart';
 import '../models/book_review.dart';
 import '../models/reading_item.dart';
 import '../services/library_repository.dart';
+import '../storage/local_database.dart';
 
 class LibraryState extends ChangeNotifier {
   final LibraryRepository _repository;
@@ -68,8 +69,17 @@ class LibraryState extends ChangeNotifier {
 
   Future<void> initialize({String? uid}) async {
     _currentUid = uid;
+    await _cloudReadingSub?.cancel();
+    await _cloudReviewSub?.cancel();
+    _readingList = <ReadingItem>[];
+    _reviews = <BookReview>[];
     _isLoadingLocal = true;
     notifyListeners();
+
+    final storage = _repository.localStorage;
+    if (storage is SqliteLocalDatabase) {
+      await storage.useUser(uid);
+    }
 
     try {
       _readingList = await _repository.loadReadingList();

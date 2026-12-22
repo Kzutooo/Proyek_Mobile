@@ -28,14 +28,23 @@ abstract class LocalLibraryStorage {
 }
 
 class SqliteLocalDatabase implements LocalLibraryStorage {
-  static const _dbName = 'buku_kampus.db';
   static const _dbVersion = 1;
 
   static const tableCachedBooks = 'cached_books';
   static const tableReadingList = 'reading_list';
   static const tableReviews = 'reviews';
 
+  String? _uid;
+  String get _dbName => 'buku_kampus_${_uid ?? 'tamu'}.db';
+
   Database? _database;
+
+  Future<void> useUser(String? uid) async {
+    if (uid == _uid) return;
+    await _database?.close();
+    _database = null;
+    _uid = uid;
+  }
 
   Future<Database> get database async {
     if (_database != null) return _database!;
@@ -116,29 +125,19 @@ class SqliteLocalDatabase implements LocalLibraryStorage {
   @override
   Future<List<Book>> getCachedBooks({String? query}) async {
     final db = await database;
-    List<Map<String, dynamic>> rows;
-    if (query != null && query.trim().isNotEmpty) {
-      final normalized = query.trim().toLowerCase();
-      rows = await db.query(
-        tableCachedBooks,
-        where: 'query_text = ? OR LOWER(title) LIKE ?',
-        whereArgs: [normalized, '%$normalized%'],
-        orderBy: 'cached_at DESC',
-      );
-      if (rows.isEmpty) {
-        rows = await db.query(
-          tableCachedBooks,
-          orderBy: 'cached_at DESC',
-          limit: 20,
-        );
-      }
-    } else {
-      rows = await db.query(
-        tableCachedBooks,
-        orderBy: 'cached_at DESC',
-        limit: 20,
-      );
-    }
+    final normalized = query?.trim().toLowerCase() ?? '';
+    final rows = normalized.isNotEmpty
+        ? await db.query(
+            tableCachedBooks,
+            where: 'query_text = ? OR LOWER(title) LIKE ?',
+            whereArgs: [normalized, '%$normalized%'],
+            orderBy: 'cached_at DESC',
+          )
+        : await db.query(
+            tableCachedBooks,
+            orderBy: 'cached_at DESC',
+            limit: 20,
+          );
     return rows.map(Book.fromJson).toList();
   }
 
