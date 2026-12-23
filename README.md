@@ -3,13 +3,12 @@
 Aplikasi Flutter Android untuk **Proyek Akhir Pemrograman Mobile (Bab XIV — Soal C: BukuKampus)**. Mahasiswa dapat mencari buku referensi mata kuliah dari Open Library API, menyimpannya ke daftar bacaan pribadi berdasarkan status bacaan, menulis catatan ulasan pribadi, serta mengusulkan buku referensi baru dengan dukungan pola **offline-first** dan integrasi **Firebase**.
 
 ## Anggota Kelompok & Pembagian Tugas
-> Silakan lengkapi nama, NIM, dan pembagian tugas kelompok Anda sebelum pengumpulan:
 
 | No | Nama | NIM | Pembagian Tugas |
 |---|---|---|---|
-| 1 | *Putri Aulia* | *241011056* | UI/Navigasi, State Provider, Integrasi REST API |
-| 2 | *Elisa Steven Tandilo* | *241011078* | SQLite Offline-First, Firebase (Auth, Firestore, Rules, FCM) |
-| 3 | *Indrianti* | *241011112* | Unit/Widget/Integration Test, DevTools, Build Release & Laporan |
+| 1 | Putri Aulia | 241011056 | UI/Navigasi, State Provider, Integrasi REST API |
+| 2 | Elisa Steven Tandilo | 241011078 | SQLite Offline-First, Firebase (Auth, Firestore, Rules, FCM) |
+| 3 | Indrianti | 241011112 | Unit/Widget/Integration Test, DevTools, Build Release & Laporan |
 
 ## Fitur Utama
 - **Autentikasi & AuthGate**: Login dan registrasi email/kata sandi via Firebase Auth (dilengkapi *Mode Demo Lokal* otomatis bila `flutterfire configure` belum dijalankan).
@@ -59,62 +58,3 @@ buku_kampus/
 ├── integration_test/app_test.dart
 ├── firestore.rules
 └── README.md
-```
-
-## Endpoint REST API
-1. **GET** `https://openlibrary.org/search.json?q={keyword}&limit=20&fields=key,title,author_name,first_publish_year,cover_i,subject`
-   Digunakan untuk pencarian buku referensi dan di-cache ke tabel `cached_books` SQLite.
-2. **POST** `https://jsonplaceholder.typicode.com/posts`
-   Digunakan pada halaman **Usulkan Buku Referensi** untuk operasi tulis REST API (`BookRecommendation.toJson()` / `fromJson()`).
-
-## Struktur Data
-### SQLite (`buku_kampus.db`)
-1. `cached_books`: `book_key` (PK), `query_text`, `title`, `author`, `publish_year`, `cover_url`, `subject`, `cached_at`
-2. `reading_list`: `book_key` (PK), `title`, `author`, `publish_year`, `cover_url`, `subject`, `status`, `updated_at`, `is_synced`
-3. `reviews`: `id` (PK), `book_key`, `book_title`, `rating`, `comment`, `updated_at`, `is_synced`
-
-### Cloud Firestore
-- `users/{uid}`: `{ fcmToken, tokenUpdatedAt }`
-- `users/{uid}/reading_list/{bookDocId}`: `{ book_key, title, author, publish_year, cover_url, subject, status, updated_at }`
-- `users/{uid}/reviews/{reviewId}`: `{ id, book_key, book_title, rating, comment, updated_at }`
-
-Aturan keamanan tersedia di `firestore.rules` (membatasi akses baca/tulis hanya untuk `request.auth.uid == userId` serta validasi status dan rating 1–5).
-
-## Cara Menjalankan Aplikasi
-```bash
-flutter pub get
-flutter run
-```
-
-### Menghubungkan Firebase Asli
-1. Buat project di [Firebase Console](https://console.firebase.google.com/), aktifkan **Authentication (Email/Password)**, **Cloud Firestore**, dan **Cloud Messaging**.
-2. Jalankan konfigurasi FlutterFire:
-   ```bash
-   flutterfire configure
-   ```
-3. Publikasikan isi `firestore.rules` pada tab **Firestore Database → Rules**, lalu uji di **Rules Playground**.
-
-## Cara Menjalankan Quality Gate & Pengujian
-```bash
-# Analisis statis (wajib 0 error)
-flutter analyze
-
-# Unit test (12 test) & Widget test (5 test)
-flutter test
-
-# Integration test pada emulator/perangkat Android
-flutter test integration_test/app_test.dart
-```
-
-## Panduan Build Release (APK & AAB)
-1. Buat keystore latihan:
-   ```bash
-   keytool -genkey -v -keystore android/upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
-   ```
-2. Salin `android/key.properties.example` menjadi `android/key.properties` dan isi kredensial keystore Anda (file ini otomatis diabaikan oleh `.gitignore`).
-3. Bangun APK dan AAB release:
-   ```bash
-   flutter build apk --release
-   flutter build appbundle --release
-   ```
-   Hasil build berada di `build/app/outputs/flutter-apk/app-release.apk` dan `build/app/outputs/bundle/release/app-release.aab`.
